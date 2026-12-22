@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--bg:#fff6e0;--card:#fff;--ink:#23305a;--sub:#5b6794;--line:#dcd2b0;--ac:#7a4fc9}
+@media(prefers-color-scheme:dark){:root{--bg:#171c33;--card:#232a4a;--ink:#f3f1ff;--sub:#aab2da;--line:#3a4370;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;padding:14px;max-width:640px}
+h1{font-size:1.5rem;margin:4px 0}p{color:var(--sub);margin:4px 0 10px}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:12px;font-size:1.05rem}
+.g{display:grid;gap:14px}.m{background:var(--ac);color:#fff;border:0;box-shadow:0 4px 0 rgba(0,0,0,.2)}.m span{display:block;font-size:1.8rem}
+.bar{display:flex;justify-content:space-between;color:var(--sub);font-weight:700}
+.tx{font-size:1.3rem;line-height:1.5;background:var(--card);padding:14px;border-radius:12px;margin:12px 0}
+.op{font-size:2.8rem;font-weight:700;width:max-content;margin:14px auto;text-align:right;font-variant-numeric:tabular-nums;white-space:pre;border-bottom:4px solid var(--ink)}
+input{font:inherit;font-size:1.8rem;width:100%;padding:10px;border:3px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:center}
+.w{width:100%;margin-top:10px}.fb{text-align:center;font-weight:700;min-height:28px;margin:10px 0}
+.sky{position:relative;height:56px;margin:10px 0;border-bottom:4px dotted var(--line);font-size:2.2rem}.sky b{position:absolute;right:0}.sky i{position:absolute;font-style:normal;transition:left .7s}
+.gl{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 30px}
+.gl button{height:96px;border:0;border-radius:50% 50% 48% 48%;color:#fff;font-size:1.6rem;position:relative;animation:flo 2.4s ease-in-out infinite alternate}
+.gl button::after{content:"";position:absolute;left:50%;top:100%;height:22px;border-left:2px solid var(--sub)}
+.gl button:nth-child(1){background:#d9443b}.gl button:nth-child(2){background:#2563c9;animation-delay:-.6s}.gl button:nth-child(3){background:#17805a;animation-delay:-1.2s}.gl button:nth-child(4){background:#b8580a;animation-delay:-1.8s}
+.gl button.pop{animation:pop .4s forwards;pointer-events:none}.gl button.win{outline:5px solid #f2a900}
+@keyframes flo{to{transform:translateY(12px)}}@keyframes pop{40%{transform:scale(1.3)}to{transform:scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gl button{animation:none}.gl button.pop{visibility:hidden;animation:none}}
+.gl.bu button{border-radius:50%;height:80px;align-self:center}.gl.ca button{border-radius:14px;border:4px solid #fff}.gl.bu button::after,.gl.ca button::after{display:none}
+.eq{font-size:2.2rem;font-weight:700;text-align:center;margin:22px 0}
+.pet{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:10px;text-align:center;margin-bottom:14px}.pet .c{font-size:4.5rem;line-height:1.3}.pet .c.ch{animation:ch .5s 2}
+@keyframes ch{50%{transform:scale(1.25) rotate(8deg)}}@media(prefers-reduced-motion:reduce){.pet .c.ch{animation:none}}
+.pet button{background:#f2a900;color:#23305a;border:0;width:100%}.pet button:disabled{opacity:.55;cursor:default}
+.op,.res{display:grid;grid-template-columns:repeat(3,3.6rem);justify-content:center;text-align:center;white-space:normal;width:auto}
+.op{border:0;margin:14px 0 0}.op i{font-style:normal;line-height:1.3}.op i:nth-child(n+4){border-bottom:4px solid var(--ink)}
+.res{margin:8px 0}.res input{width:3.2rem;justify-self:center;padding:8px 0;font-size:2.2rem}
+.cu{margin:8px 0 0}.cu .sg{width:3.2rem;justify-self:center;padding:8px 0;font-size:2rem}.ray{width:10.8rem;margin:0 auto;border-top:4px solid var(--ink)}
+</style></head><body><div id="a"></div><script>
+var A=document.getElementById("a"),ST=0,S;try{ST=+localStorage.getItem("repstars")||0}catch(e){}
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+/* dos números de 2 cifras sin llevar: se eligen cifra a cifra */
+function suma(){var d=R(1,8),u=R(0,9),e=R(1,9-d),v=R(0,9-u);return[10*d+u,10*e+v]}
+function resta(){var d=R(2,9),u=R(0,9),e=R(1,d-1),v=R(0,u);return[10*d+u,10*e+v]}
+function op(s){var n=s?suma():resta(),c=["",n[0]/10|0,n[0]%10,s?"+":"−",n[1]/10|0,n[1]%10];return{col:1,h:'<div class="op">'+c.map(function(x){return"<i>"+x+"</i>"}).join("")+'</div>',r:s?n[0]+n[1]:n[0]-n[1]}}
+function mez(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+var NOM=["Itziar","Lucía","Marcos","Vera","Hugo","Noa","Leo","Alba"],COS=["cromos","canicas","pegatinas","conchas","globos","lápices","caramelos","piezas"];
+var PS=["{n} tiene {a} {c} y le regalan {b}. ¿Cuántos {c} tiene ahora?",
+"{n} guarda {a} {c} en una caja y {b} en otra. ¿Cuántos {c} hay en total?",
+"En el autobús van {a} personas y suben {b}. ¿Cuántas personas van ahora?",
+"{n} lee {a} páginas el sábado y {b} el domingo. ¿Cuántas páginas lee en total?",
+"En el huerto hay {a} tomates rojos y {b} verdes. ¿Cuántos tomates hay?",
+"{n} salta {a} veces a la comba y después {b} veces más. ¿Cuántos saltos da?",
+"Un pastelero hace {a} magdalenas por la mañana y {b} por la tarde. ¿Cuántas hace?"];
+var PR=["{n} tiene {a} {c} y pierde {b}. ¿Cuántos {c} le quedan?",
+"{n} tiene {a} {c} y regala {b} a un amigo. ¿Cuántos {c} le quedan?",
+"En un árbol hay {a} naranjas y se caen {b}. ¿Cuántas quedan en el árbol?",
+"Un libro tiene {a} páginas y {n} ha leído {b}. ¿Cuántas le faltan?",
+"En la granja hay {a} gallinas y {b} patos. ¿Cuántas gallinas más que patos hay?",
+"{n} tenía {a} céntimos y ha gastado {b}. ¿Cuántos céntimos le quedan?",
+"En el parque hay {a} niños y se van {b}. ¿Cuántos niños quedan?"];
+var BS=[],BR=[];
+function pro(s){var n=s?suma():resta(),B=s?BS:BR;if(!B.length)B.push.apply(B,mez(s?PS:PR));var c=COS[R(0,7)],t=B.pop().replace(/{n}/g,NOM[R(0,7)]).replace(/{c}/g,c).replace("{a}",n[0]).replace("{b}",n[1]);if(/^(pegatinas|conchas|piezas)$/.test(c))t=t.replace("Cuántos "+c,"Cuántas "+c);return{t:t,h:'<div class="tx">'+t+'</div><button onclick="say()">🔊 Escuchar</button>',r:s?n[0]+n[1]:n[0]-n[1],s:n[0]+(s?" + ":" − ")+n[1]}}
+var TM=[["🚀","🌙","¡Has llegado a la luna!"],["🐸","🪷","¡La rana llegó a su nenúfar!"],["🏎️","🏁","¡Has ganado la carrera!"],["🐠","🏝️","¡El pez llegó a la isla!"],["🐶","🦴","¡El perrito encontró su hueso!"],["🐝","🌻","¡La abeja llegó a la flor!"]],ult=-1;
+/* problemas fáciles: frases cortas y números hasta 9 */
+var FS=["Tienes {a} globos y te dan {b}. ¿Cuántos tienes?","Hay {a} patos y llegan {b}. ¿Cuántos hay?","Comes {a} fresas y luego {b}. ¿Cuántas comes?"],FR=["Tienes {a} globos y explotan {b}. ¿Cuántos quedan?","Hay {a} patos y se van {b}. ¿Cuántos quedan?","Tienes {a} fresas y comes {b}. ¿Cuántas quedan?"];
+function facil(){var s=R(0,1),a=s?R(2,5):R(3,9),b=s?R(2,4):R(2,a-1),t=(s?FS:FR)[R(0,2)].replace("{a}",a).replace("{b}",b);return{f:1,t:t,h:'<div class="tx">'+t+'</div><button onclick="say()">🔊 Escuchar</button>',r:s?a+b:a-b,s:a+(s?" + ":" − ")+b}}
+var J=[["➕","Sumas",function(){return op(1)}],["➖","Restas",function(){return op(0)}],["🌱","Problemas fáciles",facil],["🧩","Problemas",null]];
+/* mascota: cada acierto a la primera da una comida; crece al comer y nunca se muere */
+var FO=0,CO=0;try{FO=+localStorage.getItem("repfood")||0;CO=+localStorage.getItem("repfed")||0}catch(e){}
+function guarda(){try{localStorage.setItem("repfood",FO);localStorage.setItem("repfed",CO)}catch(e){}}
+var ET=[[0,"🥚","Un huevo misterioso"],[3,"🐣","¡Ha nacido Pío!"],[10,"🐥","Pío es un pollito"],[25,"🐔","Pío ya es mayor"],[50,"🦚","¡Pío es un pavo real!"],[90,"🦄","¡Pío es mágico!"]];
+function pet(m){var i=0;while(i<ET.length-1&&CO>=ET[i+1][0])i++;var n=ET[i+1];return'<div class="pet"><div class="c'+(m?" ch":"")+'">'+ET[i][1]+'</div><b>'+ET[i][2]+'</b><p role="status">'+(m||(n?"Faltan "+(n[0]-CO)+" comidas para crecer":"Ha crecido del todo"))+'</p><button onclick="come()"'+(FO?"":" disabled")+'>'+(FO?"🍎 Dar de comer ("+FO+")":"Juega para ganar comida")+'</button></div>'}
+function come(){if(!FO)return;FO--;CO++;guarda();beep([392,523]);document.querySelector(".pet").outerHTML=pet(["¡Ñam, ñam!","¡Qué rico!","¡Gracias, Itziar!"][R(0,2)])}
+function home(){A.innerHTML='<div class="bar"><b>📚 Repaso Itziar</b><span>⭐ '+ST+'</span></div>'+pet()+'<h1>¡A jugar con los números!</h1><p>Cada partida es una aventura distinta.</p><div class="g">'+J.map(function(j,i){return'<button class="m" onclick="start('+i+')"><span>'+j[0]+'</span>'+j[1]+'</button>'}).join("")+'</div>'}
+function start(k){var q=[],i,t;do t=R(0,TM.length-1);while(t===ult);ult=t;for(i=0;i<5;i++)q.push(J[k][2]?J[k][2]():pro(i%2));S={k:k,q:q,i:0,ok:0,racha:0,par:R(0,1),tm:TM[t],fo:mez(["","bu","ca"])};show()}
+var AC;function beep(l){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();l.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.12;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.2)})}catch(e){}}
+function opciones(r){var o=[r],c=[r+1,r-1,r+10,r-10,r+2,r-2,r+11].filter(function(x){return x>=0}).sort(function(){return Math.random()-.5});return o.concat(c.slice(0,3)).sort(function(){return Math.random()-.5})}
+function pos(){return"left:"+S.i*17+"%"}
+function show(){var q=S.q[S.i];S.f=0;S.done=0;A.innerHTML='<div class="bar"><button onclick="home()">⬅️ Volver</button><span>'+(S.i+1)+' de 5 · ⭐ '+ST+(S.racha>1?' · 🔥 '+S.racha:'')+'</span></div><div class="sky" aria-hidden="true"><i id="co" style="'+pos()+'">'+S.tm[0]+'</i><b>'+S.tm[1]+'</b></div>'+q.h+((S.i+S.par)%2?caja(q):'<div class="gl '+S.fo[S.i%3]+'">'+(q.o||opciones(q.r)).map(function(n){return'<button onclick="toca(this,'+n+')">'+n+'</button>'}).join("")+'</div><button class="w" id="es" onclick="aEscribir()">✏️ Escribir el número</button>')+'<div class="fb" id="fb" role="status"></div>';var u=document.getElementById("in");if(u&&(S.i+S.par)%2)foco()}
+function casillas(){var c=function(id,t){return'<input id="'+id+'" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="'+t+'" oninput="pasa(this)" onkeydown="if(event.key===\'Enter\')escribe()">'};return'<div class="res"><span></span>'+c("de","Decenas")+c("in","Unidades")+'</div><button class="m w" id="ok" onclick="escribe()">Comprobar</button>'}
+/* primero las unidades (derecha) y el cursor salta a las decenas */
+function pasa(x){x.value=x.value.replace(/\D/g,"");if(x.id==="in"&&x.value)document.getElementById("de").focus()}
+/* problemas: la cuenta se coloca en vertical y abajo va el resultado */
+function vertical(){var c=function(i,t){return'<input id="a'+i+'" inputmode="numeric" maxlength="1" autocomplete="off" aria-label="'+t+'" oninput="sigue(this,'+i+')">'};return'<p>Coloca la cuenta y resuelve</p><div class="res cu"><span></span>'+c(1,"Decenas de arriba")+c(2,"Unidades de arriba")+'<button class="sg" id="sg" onclick="signo(this)" aria-label="Elegir sumar o restar">+/−</button>'+c(3,"Decenas de abajo")+c(4,"Unidades de abajo")+'</div><div class="ray"></div>'+casillas()}
+function sigue(x,i){x.value=x.value.replace(/\D/g,"");if(x.value)document.getElementById(i<4?"a"+(i+1):"in").focus()}
+function signo(b){if(!S.done)b.textContent=b.textContent==="+"?"−":"+"}
+function foco(){(document.getElementById("a1")||document.getElementById("in")).focus()}
+function caja(q){return q.s&&!q.f?vertical():q.col?casillas():'<input id="in" inputmode="numeric" autocomplete="off" aria-label="Escribe el número" placeholder="Escribe el número" onkeydown="if(event.key===\'Enter\')escribe()"><button class="m w" id="ok" onclick="escribe()">Comprobar</button>'}
+/* cambia los globos por las casillas en el mismo ejercicio */
+function aEscribir(){if(S.done)return;document.querySelector(".gl").remove();document.getElementById("es").outerHTML=caja(S.q[S.i]);foco()}
+function borra(){var i=document.getElementById("in"),d=document.getElementById("de");if(d){d.value="";i.value="";i.focus()}else i.select()}
+function escribe(){var i=document.getElementById("in"),d=document.getElementById("de");if(S.done||!i.value.trim())return;if(d&&!d.value){d.focus();return}toca(document.getElementById("ok"),+((d?d.value:"")+i.value))}
+function toca(b,n){if(S.done)return;var q=S.q[S.i],f=document.getElementById("fb");if(n!==q.r){S.f=1;S.racha=0;if(b.id==="ok")borra();else b.className="pop";beep([220,160]);f.textContent=q.p?"¡Uy! "+q.p:q.s?"¡Uy! Lee otra vez: ¿sumar o restar?":"¡Uy! Mira las unidades y luego las decenas.";return}S.done=1;if(b.id==="ok"){b.disabled=true;[].forEach.call(document.querySelectorAll("input"),function(x){x.readOnly=true})}else{b.className="win";[].forEach.call(b.parentNode.children,function(x){if(x!==b)x.className="pop"})}if(!S.f){S.ok++;S.racha++;ST++;FO++;guarda();try{localStorage.setItem("repstars",ST)}catch(e){}}beep([523,659,784]);f.textContent=(S.racha>2?"🔥 ¡Imparable, Itziar!":"🎉 ¡Muy bien!")+(q.s?" "+q.s+" = "+q.r:"");S.i++;document.getElementById("co").style.left=S.i*17+"%";var T=S;setTimeout(function(){if(S===T&&document.getElementById("fb")===f)next()},q.s?2400:1400)}
+function next(){if(S.i<5)return show();beep([523,659,784,1047]);var t=S.ok>4?"🏆":S.ok>2?"🥈":"🎖️";A.innerHTML='<h1>'+S.tm[2]+'</h1><div style="font-size:5rem;text-align:center">'+t+'</div><p>Has acertado '+S.ok+' de 5 a la primera.</p><p>🍎 Has ganado '+S.ok+' comidas para Pío.</p><button class="m w" onclick="start(S.k)">Jugar otra vez</button><button class="w" onclick="home()">Ver a Pío</button>'}
+function say(){try{var u=new SpeechSynthesisUtterance(S.q[S.i].t);u.lang="es-ES";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+home();
+</script></body></html>
